@@ -14,7 +14,7 @@ public class FloorControl : MonoBehaviour
         public float floorY;
         public LayerColliderMap colliderMap;
     }
-
+    public Tutorial tutorial;
     public List<LayerInfo> layers;
     public GameObject player;
     public bool flipLayerDirection;
@@ -73,15 +73,54 @@ public class FloorControl : MonoBehaviour
         }
         //when ready reassign sorting order
     }
-
+    Tutorial.TutorialObject tut;
+    bool tutorialActivated;
     public void OnUpButton()
     {
         //if (useButtonsNotKeys) //.. ykw forget this
         StartCoroutine(SwitchLayer(flipLayerDirection ? 1 : -1));
+
     }
+    public void OnHoverUpButton() 
+    {
+        if (!tutorialActivated)
+        {
+            tutorialActivated = true;
+            //tutorial code here
+            tutorial.SetTutorialActive();
+            tut = new Tutorial.TutorialObject();
+            tut.transform = transform;
+            tut.title = "Switch Floor";
+            tut.description = "This button sends you up a floor";
+            tut.offset = new Vector2(-100, 50);
+            tut.delayTimeSeconds = 1;
+            tut.on = true;
+            tutorial.onLoadTutorials.Enqueue(tut);
+        }
+    }
+
     public void OnDownButton()
     {
         StartCoroutine(SwitchLayer(flipLayerDirection ? -1 : 1));
+       
+    }
+    public void OnHoverDownButton() 
+    {
+        //tutorial code here
+        if (!tutorialActivated)
+        {
+            tutorialActivated = true;
+            //tutorial code here
+            tutorial.SetTutorialActive();
+            tut = new Tutorial.TutorialObject();
+            tut.transform = transform;
+            tut.title = "Switch Floor";
+            tut.description = "This button sends you up a floor";
+            tut.offset = new Vector2(-100, 50);
+            tut.delayTimeSeconds = 1;
+            tut.on = true;
+            tutorial.onLoadTutorials.Enqueue(tut);
+        }
     }
 
 }

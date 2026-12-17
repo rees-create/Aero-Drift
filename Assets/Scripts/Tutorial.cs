@@ -31,6 +31,7 @@ public class Tutorial : MonoBehaviour
     //or
     //B. other scripts should trigger tutorialActive with tutorial steps if (tutorialEnabled)
     //yeah I'm going with B for now.
+    //All implemented, make more tutorials now and test
     [Serializable] public struct TutorialObject
     {
         public string title;
