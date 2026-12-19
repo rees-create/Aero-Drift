@@ -138,19 +138,7 @@ public class FlightJoystick : MonoBehaviour
     bool tutorialOn;
     void Start()
     {
-        //Tutorial
-        tutorial.SetTutorialActive();
-        tut = new Tutorial.TutorialObject();
-        //tut.SetTutorialActive();
-        //TODO: check device type
-        tut.transform = transform;
-        tut.title = "Joystick";
-        tut.description = "Tap the right side of the joystick to fly!";
-        tut.objPosition = tutorial.gameObject.transform.position;
-        tut.offset = /*Vector2.zero;*/(Vector2.up * 250) + Vector2.right *30;
-        tut.delayTimeSeconds = 1;
-        tut.on = true;
-        tutorial.onLoadTutorials.Enqueue(tut);
+        
 
         if (setMiddleOnPlay)
         {
@@ -187,8 +175,24 @@ public class FlightJoystick : MonoBehaviour
     void FixedUpdate()
     {
         //if first click is inside the joystick, track pointer.
-
         //0. Tutorial activation
+        bool containsJoystickTutorial = string.Join(", ", tutorial.onLoadTutorials).Contains("Joystick");
+        if (MouseOnJoystick() && (!containsJoystickTutorial))
+        {
+            //Tutorial
+            tutorial.SetTutorialActive();
+            tut = new Tutorial.TutorialObject();
+            //tut.SetTutorialActive();
+            //TODO: check device type
+            tut.transform = transform;
+            tut.title = "Joystick";
+            tut.description = "Tap the right side of the joystick to fly!";
+            tut.objPosition = tutorial.gameObject.transform.position;
+            tut.offset = /*Vector2.zero;*/(Vector2.up * 250) + Vector2.right * 30;
+            tut.delayTimeSeconds = 1;
+            tut.on = true;
+            tutorial.onLoadTutorials.Enqueue(tut);
+        }
 
 
         //1.For throw, set magnitude to throw intensity
