@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading;
 using TMPro;
 using Unity.VisualScripting;
@@ -42,6 +43,10 @@ public class Tutorial : MonoBehaviour
         public Vector3 offset;
         public bool on;
         public Transform transform;
+        public override string ToString()
+        {
+            return title;
+        }
     }
     public TutorialObject currentTutorial;
     public Queue<TutorialObject> onLoadTutorials;
@@ -76,6 +81,7 @@ public class Tutorial : MonoBehaviour
             //currentTutorial.on = false;
             if (onLoadTutorials.Count > 0 && currentTutorial.on == false)
             {
+                
                 currentTutorial = onLoadTutorials.Dequeue();
             }
         }
@@ -101,6 +107,7 @@ public class Tutorial : MonoBehaviour
         {
             if (tutorialActive)
             {
+                print(string.Join(", ", onLoadTutorials));
                 DisplayTutorial(currentTutorial);
                 
             }

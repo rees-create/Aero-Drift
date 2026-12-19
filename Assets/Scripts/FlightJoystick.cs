@@ -188,6 +188,9 @@ public class FlightJoystick : MonoBehaviour
     {
         //if first click is inside the joystick, track pointer.
 
+        //0. Tutorial activation
+
+
         //1.For throw, set magnitude to throw intensity
         float joystickMagnitude = TrackPointer();
         if (MouseOnJoystick() && Input.GetMouseButton(0))
